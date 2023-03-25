@@ -27,3 +27,62 @@ The NavigationStack is a data structure that is used by the Navigator to keep tr
 NavigationChains are created by the Navigator based on the NavigationNodes that match incoming requests. Each NavigationChain contains information about the NavigationNode, the type of navigation, and the URI that was used to make the request.
 
 The NavigationStack provides a simple API for adding and removing NavigationChains, and it allows the Navigator to easily navigate back and forth through the user's history.
+
+
+## Host
+
+In the context of the Shell library, a host is a container for one or more pages. Each host has a unique identifier and a collection of NavigationNodes representing the pages it contains. When a page is navigated to, it is displayed within its containing host.
+
+A host can be a standalone container, or it can be nested within another host, creating a hierarchical structure of hosts and pages. For example, a TabControl could be a host that contains multiple pages, each represented by a tab. Each tab would be a nested host within the TabControl host.
+
+The Stack maintains a hierarchical NavigationChain to keep track of the currently displayed page and its containing host(s).
+
+## Route
+
+A route is a mapping between a URL or URI and a NavigationNode. It is used to determine which page should be displayed when a specific URL is requested.
+
+Routes can be defined with a specific URL pattern and a NavigationNode representing the page to be displayed. When a URL is requested, the Navigator uses the defined routes to determine which NavigationNode to display.
+
+# Navigator
+
+#### Registrar
+
+The `Registrar` property returns the navigation registrar associated with the navigator. The registrar is responsible for registering all the routes and hosts used by the navigator.
+
+```csharp
+INavigationRegistrar Registrar { get; }
+```
+
+#### HasItemInStack
+The `HasItemInStack` method returns a boolean indicating whether there is any item in the navigation stack.
+
+```csharp
+bool HasItemInStack();
+```
+
+#### NavigateAsync
+The `NavigateAsync` method navigates to the specified URI. If an argument is provided, it will be passed to the view model associated with the target page. If a navigate type is provided, it will determine how the page is presented.
+
+```csharp
+Task NavigateAsync(string path, CancellationToken cancellationToken = default);
+Task NavigateAsync(string path, object? argument, CancellationToken cancellationToken = default);
+Task NavigateAsync(string path, NavigateType? navigateType, CancellationToken cancellationToken = default);
+Task NavigateAsync(string path, NavigateType? navigateType, object? argument, CancellationToken cancellationToken = default);
+```
+
+#### NavigateAndWaitAsync
+Navigates to the specified path and waits until the next page is closed before returning the result.
+
+```csharp
+Task<NavigateResult> NavigateAndWaitAsync(string path, CancellationToken cancellationToken = default);
+Task<NavigateResult> NavigateAndWaitAsync(string path, object? argument, CancellationToken cancellationToken = default);
+Task<NavigateResult> NavigateAndWaitAsync(string path, NavigateType navigateType, CancellationToken cancellationToken = default);
+Task<NavigateResult> NavigateAndWaitAsync(string path, object? argument, NavigateType navigateType, CancellationToken cancellationToken = default);
+```
+
+#### BackAsync
+The `BackAsync` method navigates back to the previous page in the navigation stack. If an argument is provided, it will be passed to the view model associated with the previous page.
+
+```csharp
+The BackAsync method navigates back to the previous page in the navigation stack. If an argument is provided, it will be passed to the view model associated with the previous page.
+```
