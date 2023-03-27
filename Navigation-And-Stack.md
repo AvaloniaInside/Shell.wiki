@@ -29,7 +29,7 @@ NavigationChains are created by the Navigator based on the NavigationNodes that 
 The NavigationStack provides a simple API for adding and removing NavigationChains, and it allows the Navigator to easily navigate back and forth through the user's history.
 
 
-## Host
+### Host
 
 In the context of the Shell library, a host is a container for one or more pages. Each host has a unique identifier and a collection of NavigationNodes representing the pages it contains. When a page is navigated to, it is displayed within its containing host.
 
@@ -37,15 +37,27 @@ A host can be a standalone container, or it can be nested within another host, c
 
 The Stack maintains a hierarchical NavigationChain to keep track of the currently displayed page and its containing host(s).
 
-## Route
+### Route
 
 A route is a mapping between a URL or URI and a NavigationNode. It is used to determine which page should be displayed when a specific URL is requested.
 
 Routes can be defined with a specific URL pattern and a NavigationNode representing the page to be displayed. When a URL is requested, the Navigator uses the defined routes to determine which NavigationNode to display.
 
+## Naviagte strategies
+
+### NaturalNavigateStrategy
+Implements the `INavigateStrategy` interface.
+Uses a `INavigationRegistrar` to resolve the route to the target page and create the new URL based on the current URL and the relative path provided.
+The `NavigateAsync` method creates a new URL by combining the current URL and the relative path provided as a parameter. It then uses the `INavigationRegistrar` to get the last default node of the resolved hosts and create a new URI for it. If the relative path has a query, it adds it to the new URI's query. If both the relative path and the new URI have a hash tag, it combines them. Finally, it returns the new URI.
+The BackAsync method returns the URI for the parent directory of the current URL.
+
+### RelativeNavigateStrategy
+Extends the NaturalNavigateStrategy class.
+The BackAsync method returns the URI of the first non-host navigation chain in the back chain.
+
 # Navigator
 
-#### Registrar
+### Registrar
 
 The `Registrar` property returns the navigation registrar associated with the navigator. The registrar is responsible for registering all the routes and hosts used by the navigator.
 
@@ -53,14 +65,14 @@ The `Registrar` property returns the navigation registrar associated with the na
 INavigationRegistrar Registrar { get; }
 ```
 
-#### HasItemInStack
+### HasItemInStack
 The `HasItemInStack` method returns a boolean indicating whether there is any item in the navigation stack.
 
 ```csharp
 bool HasItemInStack();
 ```
 
-#### NavigateAsync
+### NavigateAsync
 The `NavigateAsync` method navigates to the specified URI. If an argument is provided, it will be passed to the view model associated with the target page. If a navigate type is provided, it will determine how the page is presented.
 
 ```csharp
@@ -70,7 +82,7 @@ Task NavigateAsync(string path, NavigateType? navigateType, CancellationToken ca
 Task NavigateAsync(string path, NavigateType? navigateType, object? argument, CancellationToken cancellationToken = default);
 ```
 
-#### NavigateAndWaitAsync
+### NavigateAndWaitAsync
 Navigates to the specified path and waits until the next page is closed before returning the result.
 
 ```csharp
@@ -80,7 +92,7 @@ Task<NavigateResult> NavigateAndWaitAsync(string path, NavigateType navigateType
 Task<NavigateResult> NavigateAndWaitAsync(string path, object? argument, NavigateType navigateType, CancellationToken cancellationToken = default);
 ```
 
-#### BackAsync
+### BackAsync
 The `BackAsync` method navigates back to the previous page in the navigation stack. If an argument is provided, it will be passed to the view model associated with the previous page.
 
 ```csharp
