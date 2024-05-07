@@ -151,6 +151,13 @@ To utilize the ViewModel and State pattern in your Avalonia application:
 ```csharp
 public class MyViewModel : ViewModelBase
 {
+    private readonly IMyService _myService;
+
+    public MyViewModel(IMyService myService)
+    {
+        _myService = myService;
+    }
+
     // Custom initialization logic if needed
     protected override Task StartAsync(CancellationToken cancellationToken)
     {
@@ -180,6 +187,8 @@ public class MyViewModel : ViewModelBase
         // Perform actions based on the MyViewModelState
         await Task.Delay(100, cancellationToken); // Example asynchronous operation
         // Example: Update properties or perform navigation based on the result
+
+        await _myService.LoadPageAsync(state.Value, cancellationToken);
     }
 
     // Custom logic to handle ResultState
